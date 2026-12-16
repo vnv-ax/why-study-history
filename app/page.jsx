@@ -159,7 +159,7 @@ export default function Page() {
               в политической культуре, так и в социальном устройстве и особенно экономике.
             </Reveal>
             <Fig
-              img="/photos/ussr-magnitka.jpg"
+              img="/why-study-history/photos/ussr-magnitka.jpg"
               tag="Магнитка, 1930-е"
               cap="Индустриализация, к которой Советский Союз пришёл в 1920–1930-х годах, была заложена ещё до революции."
               w="half"
@@ -177,7 +177,7 @@ export default function Page() {
               <em className="note">(шутка! или нет?)</em>.
             </Reveal>
             <Fig
-              img="/photos/ussr-pioneers.jpg"
+              img="/why-study-history/photos/ussr-pioneers.jpg"
               tag="Школа СССР"
               cap="Тяга к знаниям — та самая, что была заложена в простом мужике ещё задолго до революции."
               w="wide"
@@ -270,7 +270,7 @@ export default function Page() {
               а о связи между людьми в ходе труда, т. е. общественного производства.
             </Reveal>
             <Fig
-              img="/photos/ussr-metro.jpg"
+              img="/why-study-history/photos/ussr-metro.jpg"
               tag="Московский метрополитен"
               cap="Всё более грандиозные формы преобразования природы и общества рождаются из взаимодействия множества усилий."
               w="half"

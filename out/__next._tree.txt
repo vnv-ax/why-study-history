@@ -1,3 +1,3 @@
-:HL["/_next/static/chunks/30d3hpgtqsq-x.css","style"]
+:HL["/why-study-history/_next/static/chunks/3viz1j83ulk0_.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"BHMUTnna5bpJbiD6NK6sR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"-FGs4GQXttlblhocPx3z4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
