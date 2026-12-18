@@ -78,8 +78,8 @@ export default function Page() {
           в политической культуре, так и в социальном устройстве и особенно экономике.
         </p>
         <Reveal className="figrow">
-          <Fig img="/why-study-history/photos/ussr-magnitka.jpg" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.1} />
-          <Fig img="/why-study-history/photos/ussr-dneproges.jpg" tag="ДнепроГЭС" cap="Электрификация 1932 года — каркас советской индустрии." delay={0.18} />
+          <Fig img="/why-study-history/photos/lev-lenisvili.jpg" tag="Ленин" cap="Портрет 1919, фундамент новой политической культуры." delay={0.1} />
+          <Fig img="/why-study-history/photos/ussr-magnitka.jpg" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.18} />
         </Reveal>
         <p>
           Диктаторские традиции, коллективизм и централизованная власть, утвердившиеся ещё
