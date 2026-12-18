@@ -1,5 +1,9 @@
 import './globals.css';
 
+export const viewport = {
+  themeColor: '#121110',
+};
+
 export const metadata = {
   title: 'Зачем учить историю? — эссе о законах истории',
   description:

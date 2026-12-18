@@ -20,7 +20,7 @@ export default function Counter({ to, suffix = '', prefix = '', dur = 1600, clas
             const k = Math.min((t - t0) / dur, 1);
             const eased = 1 - Math.pow(1 - k, 3);
             const cur = Math.round(target * eased);
-            el.textContent = prefix + cur.toLocaleString('ru-RU') + suffix;
+            el.textContent = prefix + cur + suffix;
             if (k < 1) raf = requestAnimationFrame(step);
           };
           raf = requestAnimationFrame(step);
