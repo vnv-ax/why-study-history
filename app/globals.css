@@ -585,7 +585,7 @@ section > .fig, .figrow {
   margin: 0 0 1.1em; padding-bottom: 1em; max-width: 11.5em;
   font-size: .62em; font-weight: 500; line-height: 1.6;
   letter-spacing: .18em; text-transform: uppercase;
-  color: rgba(230, 210, 166, .5);
+  color: rgba(230, 210, 166, .6);
   border-bottom: 1px solid rgba(216, 210, 198, .12);
 }
 .desknav ul { list-style: none; margin: 0; padding: 0; }
@@ -593,24 +593,24 @@ section > .fig, .figrow {
 .desknav a {
   display: block; padding-left: .9em;
   border-left: 1px solid rgba(216, 210, 198, .16);
-  color: rgba(216, 210, 198, .4);
+  color: rgba(216, 210, 198, .62);
   text-decoration: none; font-size: .7em; line-height: 1.45; letter-spacing: .03em;
   transition: color .2s ease, border-color .2s ease;
 }
-.desknav a:hover { color: rgba(216, 210, 198, .75); }
+.desknav a:hover { color: rgba(216, 210, 198, .85); }
 .desknav a.active { color: #e6d2a6; border-left-color: #b8945b; }
 /* афоризм на столе справа внизу */
 .desk-note {
   position: fixed; right: 2.2vw; bottom: 4.5vh; z-index: 40;
   width: calc(25vw - 4.4vw); text-align: right;
   font-family: var(--f-ui); font-size: .62em; line-height: 1.7;
-  letter-spacing: .04em; color: rgba(216, 210, 198, .34); display: none;
+  letter-spacing: .04em; color: rgba(216, 210, 198, .62); display: none;
 }
 @media (min-width: 1100px) { .desk-note { display: block; } }
 .desk-note .q {
   display: block; margin-bottom: .5em;
   font-family: var(--f-text); font-style: italic; font-size: 1.3em; line-height: 1.5;
-  color: rgba(230, 210, 166, .55);
+  color: rgba(230, 210, 166, .7);
 }
 
 /* ============ ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ ============ */

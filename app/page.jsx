@@ -79,7 +79,7 @@ export default function Page() {
         </p>
         <Reveal className="figrow">
           <Fig img="/why-study-history/photos/lev-lenin-1920.jpg" alt="Владимир Ленин, 1920" tag="Ленин" cap="1920 — политическая культура, ставшая фундаментом нового государства." delay={0.1} />
-          <Fig img="/why-study-history/photos/ussr-magnitka.jpg" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.18} />
+          <Fig img="/why-study-history/photos/ussr-magnitka.jpg" alt="Строительство Магнитки" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.18} />
         </Reveal>
         <p>
           Диктаторские традиции, коллективизм и централизованная власть, утвердившиеся ещё
