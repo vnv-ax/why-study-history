@@ -7,12 +7,8 @@ export default function Fig({ img, alt, tag, cap, delay = 0 }) {
       <div className="ph">
         <img src={img} alt={alt || ''} loading="lazy" />
       </div>
-      {(tag || cap) && (
-        <figcaption>
-          {tag && <b>{tag}. </b>}
-          {cap && <span>{cap}</span>}
-        </figcaption>
-      )}
+      {tag && <b>{tag}. </b>}
+      {cap && <span>{cap}</span>}
     </Reveal>
   );
 }
