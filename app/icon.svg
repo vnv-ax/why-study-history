@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Зачем учить историю?">
+  <rect width="64" height="64" rx="12" fill="#f6efdb"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="11.5" fill="none" stroke="rgba(0,0,0,.14)"/>
+  <text x="32" y="43" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700"
+        fill="#121110">И</text>
+  <rect x="17" y="49" width="30" height="3" rx="1.5" fill="#fb0101"/>
+</svg>
