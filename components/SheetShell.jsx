@@ -9,8 +9,7 @@ export const SECTIONS = [
   { id: 'vazhno', name: 'К важному' },
   { id: 'razval', name: 'Развал' },
   { id: 'spiral', name: 'Спираль' },
-  { id: 'lev', name: 'Ленин' },
-  { id: 'stalin', name: 'Сталин' },
+  { id: 'progress', name: 'Прогресс' },
   { id: 'preem', name: 'Преемственность' },
   { id: 'svo', name: 'СВО' },
 ];
@@ -18,14 +17,6 @@ export const SECTIONS = [
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
 const MH = 47.12;                          // окружность r=7.5 → 47.12
-const PHOTO_LENS = [
-  { id: 'lev', src: '/why-study-history/photos/lev-lenisvili.jpg', tag: 'Ленин', cap: '1919, фото из архива РГАМС.' },
-  { id: 'stalin', src: '/why-study-history/photos/stalin-wall-1936.jpg', tag: 'Дом Сталина', cap: '1936 — символ националистической архитектуры.' },
-  { id: 'magnitka', src: '/why-study-history/photos/ussr-magnitka.jpg', tag: 'Магнитка', cap: 'Индустриализация 1930-х.' },
-  { id: 'dneproges', src: '/why-study-history/photos/ussr-dneproges.jpg', tag: 'ДнепроГЭС', cap: 'Гидроэнергетика 1932.' },
-  { id: 'pioneers', src: '/why-study-history/photos/ussr-pioneers.jpg', tag: 'Пионеры', cap: 'Школа СССР.' },
-  { id: 'metro', src: '/why-study-history/photos/ussr-metro.jpg', tag: 'Метро', cap: 'Московский метрополитен.' },
-];
 
 /* ============================================================
    СКРОЛЛ КАК В ПРИЛОЖЕНИИ «ПИШИ» — точный порт
@@ -176,7 +167,9 @@ export default function SheetShell({ children }) {
       </div>
 
       <section className="sheet" id="sheet" ref={sheetRef}>
-        <div className="paper">{children}</div>
+        <div className="paper">
+          <div className="text">{children}</div>
+        </div>
       </section>
 
       <div className="ring" id="ring" title="Прокрутка. Двойной щелчок — в начало листа" aria-label="Прокрутка">

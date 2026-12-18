@@ -78,7 +78,7 @@ export default function Page() {
           в политической культуре, так и в социальном устройстве и особенно экономике.
         </p>
         <Reveal className="figrow">
-          <Fig img="/why-study-history/photos/lev-lenisvili.jpg" tag="Ленин" cap="Портрет 1919, фундамент новой политической культуры." delay={0.1} />
+          <Fig img="/why-study-history/photos/lev-lenin-1920.jpg" alt="Владимир Ленин, 1920" tag="Ленин" cap="1920 — политическая культура, ставшая фундаментом нового государства." delay={0.1} />
           <Fig img="/why-study-history/photos/ussr-magnitka.jpg" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.18} />
         </Reveal>
         <p>
@@ -89,9 +89,7 @@ export default function Page() {
           Коммунистический коллективизм не был чем-то абсолютно новым: он продолжал
           те тенденции, что развивались в крестьянских общинах и в рабочем движении.
         </p>
-        <Reveal className="fig" delay={0.26}>
-          <Fig img="/why-study-history/photos/ussr-pioneers.jpg" tag="Школа СССР" cap="Тяга к знаниям, усеянная задолго до революции, оживилась в пионерском движении." />
-        </Reveal>
+        <Fig img="/why-study-history/photos/ussr-pioneers.jpg" alt="Пионеры СССР" tag="Школа СССР" cap="Тяга к знаниям, усеянная задолго до революции, оживилась в пионерском движении." delay={0.26} />
         <Reveal className="bigfact">
           <div className="num"><Counter to={1917} /></div>
           <div className="txt">
@@ -183,8 +181,9 @@ export default function Page() {
           И тут речь идёт не о родстве, дружбе или любви, хотя и это имеет место быть,
           а о связи между людьми в ходе труда, т. е. общественного производства.
         </p>
-        <Reveal className="fig">
-          <Fig img="/why-study-history/photos/ussr-metro.jpg" tag="Метро" cap="Грандиозные формы преобразования рождаются из взаимодействия множества усилий." />
+        <Reveal className="figrow">
+          <Fig img="/why-study-history/photos/ussr-metro.jpg" alt="Московское метро" tag="Метро" cap="Грандиозные формы преобразования рождаются из взаимодействия множества усилий." delay={0.1} />
+          <Fig img="/why-study-history/photos/ussr-dneproges.jpg" alt="ДнепроГЭС" tag="ДнепроГЭС" cap="1932 — масштаб, недостижимый для единоличного решения." delay={0.18} />
         </Reveal>
         <p>
           Люди становятся сложнее и интереснее, и связи между ними тоже, профессиональная
@@ -259,6 +258,13 @@ export default function Page() {
           и Иосиф Виссарионович никогда не позволяли этому поднять так высоко голову,
           выжигали калёным железом на корню.
         </p>
+        <Fig
+          img="/why-study-history/photos/stalin-1936.jpg"
+          alt="Иосиф Сталин, 1936"
+          tag="Сталин"
+          cap="1936 — на VIII съезде Советов СССР: границы державы держались железом, а не бумагой."
+          delay={0.12}
+        />
         <p>
           А весь этот бандеровизм, украинизм, национализм — всегда, по характеру,
           <b> были и будут агентурой Запада</b>. Империалисты своим
