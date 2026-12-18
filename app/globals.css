@@ -161,6 +161,7 @@
   --f-disp: "Yeseva One", "Literata", serif;
   --f-ui: "Golos Text", "Segoe UI", sans-serif;
   --seam: calc(var(--fs) * 0.7778);          /* шов 14px @18 */
+  --over: calc(var(--fs) * 3);               /* вылет снимка за край листа: 54px @18 */
   --measure: 35.027em;                       /* мера: 64 символа Literata @530 */
   --px: 1.3em;                               /* поле «пёсика» */
   --pad-top: calc(var(--fs) * 2.444 + 7vh);  /* сверху: 44px @18 + 7vh */
@@ -190,21 +191,17 @@ html, body {
   background-size: var(--tile) var(--tile);
 }
 
-/* ——— Лист: половина окна, как в приложении ——— */
+/* ——— Лист: половина окна, как в приложении ———
+   Область скролла шире «бумаги» на 2·--over + 16px: внутрь выступают
+   только снимки, а сама бумага (.paper) остаётся по центру. */
 .sheet {
   position: absolute; top: 0; bottom: 0;
-  width: calc((100vw - var(--seam)) / 2);    /* (окно − шов) / 2 */
-  left: calc((100vw + var(--seam)) / 4);     /* по центру */
-  overflow-x: hidden; overflow-y: auto; scrollbar-width: none; overscroll-behavior: none;
-  contain: layout paint;
-  box-shadow: var(--shadow-sheet);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(180deg, #ffffff57, #80674105 72%, #5a432607),
-    linear-gradient(90deg, rgba(112,84,47,.022), transparent 2.8%, transparent 97.2%, rgba(112,84,47,.022)),
-    var(--noise);
-  background-size: auto, auto, var(--tile) var(--tile);
-  background-blend-mode: normal, normal, multiply;
+  width: calc((100vw - var(--seam)) / 2 + 2 * var(--over) + 16px);
+  left: calc((100vw + var(--seam)) / 4 - var(--over) - 8px);
+  overflow-x: clip; overflow-y: auto;
+  scrollbar-width: none; overscroll-behavior: none;
+  contain: layout;
+  background: none;
 }
 .sheet::-webkit-scrollbar { display: none; }
 
@@ -224,22 +221,33 @@ html, body {
 #ring-grad stop:first-child { stop-color: #b8945b; }
 #ring-grad stop:last-child { stop-color: #e6d2a6; }
 
-/* Узкие экраны: лист во всю ширину */
-@media (max-width: 768px) {
-  .sheet { width: 100vw; left: 0; }
-}
-
-/* ——— Бумага: микро-линовка ——— */
+/* ——— Бумага: сам лист — цвет, фактура, тень, микро-линовка ——— */
 .paper {
   position: relative; min-height: 100%;
+  width: calc((100vw - var(--seam)) / 2);    /* (окно − шов) / 2 */
+  margin: 0 auto;                            /* по центру области скролла */
   padding: var(--pad-top) 0 var(--pad-bottom);
   font-family: var(--f-text);
   font-size: var(--fs);
   color: var(--ink-text);
-  background-image: repeating-linear-gradient(0deg,
-    rgba(90,72,45,.012) 0, rgba(90,72,45,.012) 1px,
-    transparent 1px, transparent var(--rule));
+  box-shadow: var(--shadow-sheet);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(180deg, #ffffff57, #80674105 72%, #5a432607),
+    linear-gradient(90deg, rgba(112,84,47,.022), transparent 2.8%, transparent 97.2%, rgba(112,84,47,.022)),
+    var(--noise),
+    repeating-linear-gradient(0deg,
+      rgba(90,72,45,.012) 0, rgba(90,72,45,.012) 1px,
+      transparent 1px, transparent var(--rule));
+  background-size: auto, auto, var(--tile) var(--tile), auto;
+  background-blend-mode: normal, normal, multiply, normal;
   background-attachment: local;
+}
+
+/* Узкие экраны: лист во всю ширину */
+@media (max-width: 768px) {
+  .sheet { width: 100vw; left: 0; }
+  .paper { width: 100vw; margin: 0; }
 }
 
 /* ——— Колонка текста: 64 символа, центр листа ——— */
@@ -404,8 +412,31 @@ html.js .ttl-u { animation: ttl-underline .85s cubic-bezier(.25, .6, .3, 1) .45s
   gap: calc(var(--fs) * .889); align-items: start;
   margin: calc(var(--lh) * .95) 0;
 }
-.figrow .fig { margin: 0; }
+.figrow .fig { margin: 0; width: auto; }
 @media (max-width: 640px) { .figrow { grid-template-columns: 1fr; } }
+
+/* ——— Снимок шире листа: выходит на стол по обе стороны ———
+   Лист: width = (100vw − шов) / 2, поэтому половина листа = (100vw − шов) / 4.
+   Ширина снимка = лист + 2·вылет, а поле 50% (половина колонки текста)
+   задаёт отступ так, чтобы вылет был симметричным. */
+section > .fig, .figrow {
+  width: calc((100vw - var(--seam)) / 2 + 2 * var(--over));
+  margin-left: calc(50% - (100vw - var(--seam)) / 4 - var(--over));
+  margin-right: 0;
+}
+/* подпись остаётся в разумной мере, а не тянется на всю ширину снимка */
+.fig figcaption { max-width: 34em; }
+
+/* Узкие экраны: лист во всю ширину — вылета на стол нет,
+   снимок подходит к краю экрана, оставляя узкое поле листа */
+@media (max-width: 768px) {
+  section > .fig, .figrow {
+    --over: calc(var(--fs) * -1.2);
+    width: calc(100vw + 2 * var(--over));
+    margin-left: calc(50% - 50vw - var(--over));
+    margin-right: 0;
+  }
+}
 
 /* Крупные фигуры (в начале секций) */
 .fig-big { --delay: 0; }
