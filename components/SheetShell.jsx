@@ -7,34 +7,28 @@ export const SECTIONS = [
   { id: 'proshloe', name: 'Прошлое и настоящее' },
   { id: 'korni', name: 'Иллюзия отрыва' },
   { id: 'vazhno', name: 'К важному: 1917' },
-  { id: 'razval', name: 'Развал, а не «распад»' },
-  { id: 'spiral', name: 'Спираль истории' },
-  { id: 'progress', name: 'Движение прогресса' },
+  { id: 'razval', name: 'Развал' },
+  { id: 'spiral', name: 'Спираль' },
+  { id: 'progress', name: 'Прогресс' },
   { id: 'preem', name: 'Преемственность' },
-  { id: 'svo', name: 'Что такое СВО' },
+  { id: 'svo', name: 'СВО' },
 ];
 
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
+const MH = 47.12;                          // окружность r=7.5 → 47.12
+
 /* ============================================================
-   СКРОЛЛ КАК В ПРИЛОЖЕНИИ «ПИШИ» — точный порт класса Ff
+   СКРОЛЛ КАК В ПРИЛОЖЕНИИ «ПИШИ» — точный порт
    ============================================================ */
 class SheetScroll {
-  constructor(el, ease = 0.16) {          // ease .16 за кадр ~16.7мс
-    this.el = el;
-    this.ease = ease;
-    this.target = 0;
-    this.cur = 0;
-    this.raf = 0;
-    this.last = 0;
+  constructor(el, ease = 0.16) {
+    this.el = el; this.ease = ease;
+    this.target = 0; this.cur = 0; this.raf = 0; this.last = 0;
     el.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
   }
   get max() { return Math.max(0, this.el.scrollHeight - this.el.clientHeight); }
-  onWheel(e) {
-    if (e.ctrlKey) return;                // ctrl+wheel — зум браузера не перехватываем
-    e.preventDefault();                   // нативный скролл отключён
-    this.nudge(e);
-  }
+  onWheel(e) { if (e.ctrlKey) return; e.preventDefault(); this.nudge(e); }
   nudge(e) {
     if (e.ctrlKey) return;
     const cur = this.raf ? this.target : this.el.scrollTop;
@@ -42,34 +36,26 @@ class SheetScroll {
     const mult = e.deltaMode === 1 ? 38 : e.deltaMode === 2 ? this.el.clientHeight : 1;
     this.to(cur + e.deltaY * mult);
   }
-  to(y) {                                 // программная прокрутка («в начало», оглавление)
+  to(y) {
     if (!this.raf) { this.cur = this.el.scrollTop; this.last = performance.now(); }
     this.target = clamp(y, 0, this.max);
     if (!this.raf) this.raf = requestAnimationFrame((t) => this.tick(t));
   }
   tick(now) {
-    if (Math.abs(this.el.scrollTop - this.cur) > 1.5) { this.raf = 0; return; } // внешнее вмешательство
+    if (Math.abs(this.el.scrollTop - this.cur) > 1.5) { this.raf = 0; return; }
     const dt = Math.min(64, Math.max(0, now - this.last) || 16.7);
     this.last = now;
-    const r = 1 - Math.pow(1 - this.ease, dt / 16.7);   // экспоненциальное сглаживание
+    const r = 1 - Math.pow(1 - this.ease, dt / 16.7);
     this.cur += (this.target - this.cur) * r;
     if (Math.abs(this.target - this.cur) < 0.25) {
-      this.cur = this.target;
-      this.el.scrollTop = this.cur;
-      this.raf = 0;
-    } else {
-      this.el.scrollTop = this.cur;
-      this.raf = requestAnimationFrame((t) => this.tick(t));
-    }
+      this.el.scrollTop = this.cur; this.raf = 0;
+    } else { this.el.scrollTop = this.cur; this.raf = requestAnimationFrame((t) => this.tick(t)); }
   }
 }
-
-const MH = 47.12;                          // окружность r=7.5 → 47.12
 
 export default function SheetShell({ children }) {
   const sheetRef = useRef(null);
   const barRef = useRef(null);
-  const scrollerRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.classList.add('js');
@@ -77,9 +63,7 @@ export default function SheetShell({ children }) {
     const sheet = sheetRef.current;
     const bar = barRef.current;
     const scroller = new SheetScroll(sheet);
-    scrollerRef.current = scroller;
 
-    /* Кольцо-прогресс + активный раздел (один обработчик на rAF) */
     const links = new Map();
     document.querySelectorAll('.desknav a[data-section]').forEach((a) => {
       links.set(a.getAttribute('data-section'), a);
@@ -99,17 +83,13 @@ export default function SheetShell({ children }) {
       }
       links.forEach((a, id) => a.classList.toggle('active', id === cur));
     };
-    const onScroll = () => {
-      if (!pending) { pending = true; requestAnimationFrame(update); }
-    };
+    const onScroll = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
     sheet.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
-    /* контент догружается (картинки) — перепроверить через паузу */
     const t1 = setTimeout(update, 600);
     const t2 = setTimeout(update, 1800);
 
-    /* Колесо в любом месте окна (не только над листом) крутит лист */
     const onDocWheel = (e) => {
       if (e.ctrlKey) return;
       const t = e.target;
@@ -119,7 +99,6 @@ export default function SheetShell({ children }) {
     };
     document.addEventListener('wheel', onDocWheel, { passive: false });
 
-    /* Клавиатура: стрелки, PgUp/PgDn, пробел, Home/End */
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
@@ -138,7 +117,6 @@ export default function SheetShell({ children }) {
     };
     window.addEventListener('keydown', onKey);
 
-    /* Плавный переход по якорям (содержание, «в начало») */
     const onClick = (e) => {
       const a = e.target instanceof Element && e.target.closest('a[href^="#"]');
       if (!a) return;
@@ -149,19 +127,15 @@ export default function SheetShell({ children }) {
     };
     document.addEventListener('click', onClick);
 
-    /* Двойной щелчок по кольцу — в начало листа */
     const ring = document.getElementById('ring');
-    const onDbl = () => scroller.to(0);
-    ring.addEventListener('dblclick', onDbl);
+    ring.addEventListener('dblclick', () => scroller.to(0));
 
-    /* Позиция прокрутки сохраняется между перезагрузками (sessionStorage) */
     try {
       const saved = sessionStorage.getItem('why-history.sheet.scroll');
       if (saved) { sheet.scrollTop = +saved; update(); }
-      const save = () => {
+      sheet.addEventListener('scroll', () => {
         try { sessionStorage.setItem('why-history.sheet.scroll', String(sheet.scrollTop)); } catch {}
-      };
-      sheet.addEventListener('scroll', save, { passive: true });
+      }, { passive: true });
     } catch {}
 
     return () => {
@@ -170,14 +144,12 @@ export default function SheetShell({ children }) {
       document.removeEventListener('wheel', onDocWheel);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('click', onClick);
-      ring.removeEventListener('dblclick', onDbl);
       clearTimeout(t1); clearTimeout(t2);
     };
   }, []);
 
   return (
     <main id="desk">
-      {/* содержание на столе слева (широкие экраны) */}
       <nav className="desknav" aria-label="Содержание страницы">
         <p className="desknav-brand">Зачем учить историю?</p>
         <ul>
@@ -189,20 +161,15 @@ export default function SheetShell({ children }) {
         </ul>
       </nav>
 
-      {/* афоризм на столе справа */}
       <div className="desk-note" aria-hidden="true">
         <span className="q">«Настоящее есть результат прошлого. Всегда»</span>
         <span>эссе о законах истории · читается за 15 минут</span>
       </div>
 
-      {/* лист */}
       <section className="sheet" id="sheet" ref={sheetRef}>
-        <div className="paper">
-          <div className="text">{children}</div>
-        </div>
+        <div className="paper">{children}</div>
       </section>
 
-      {/* кольцо-прогресс: как в ленте приложения */}
       <div className="ring" id="ring" title="Прокрутка. Двойной щелчок — в начало листа" aria-label="Прокрутка">
         <svg viewBox="0 0 20 20" width="18" height="18">
           <defs>
