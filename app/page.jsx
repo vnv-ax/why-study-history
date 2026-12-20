@@ -3,10 +3,12 @@ import Reveal from '../components/Reveal';
 import Counter from '../components/Counter';
 import Fig from '../components/Fig';
 import Spiral from '../components/Spiral';
+import Intro from '../components/Intro';
 
 export default function Page() {
   return (
     <SheetShell>
+      <Intro />
       {/* титул */}
       <h1 id="top">Зачем учить <u className="ttl-u">историю</u>?</h1>
       <p>
