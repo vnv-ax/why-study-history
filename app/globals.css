@@ -380,62 +380,76 @@ html.js .ttl-u { animation: ttl-underline .85s cubic-bezier(.25, .6, .3, 1) .45s
 }
 .aster.reveal.in hr::after { opacity: 1; letter-spacing: .5em; }
 
-/* ============ ФОТО ВСТАВКИ (отпечатки на фотобумаге) ============ */
-.fig { margin: calc(var(--lh) * .95) 0; }
-.fig figure { margin: 0; }
+/* ============ ФОТО: на всю ширину экрана, с отдельной подложкой ============ */
+.fig { margin: calc(var(--lh) * 1.1) 0; }
 .fig .ph {
-  background: #fbfbf7;                        /* фотобумага */
-  padding: calc(var(--fs) * .444) calc(var(--fs) * .444) calc(var(--fs) * .333);
-  border: 1px solid rgba(0,0,0,.16);
-  box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 calc(var(--fs) * .55) calc(var(--fs) * 1.55) rgba(0,0,0,.1);
+  /* сам снимок — без рамок, на всю ширину */
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .fig img {
   display: block; width: 100%; height: auto;
   /* «проявление» снимка: тёплая вуаль уходит при появлении */
-  filter: sepia(.32) saturate(.82) brightness(1.06);
-  transform: scale(1.015);
+  filter: sepia(.22) saturate(.86) brightness(1.03);
+  transform: scale(1.01);
   transition: filter 1.5s ease, transform 1.5s cubic-bezier(.22, .61, .36, 1);
 }
 .fig.in img { filter: none; transform: none; }
 .fig figcaption {
-  margin-top: calc(var(--lh) * .42);
+  margin-top: calc(var(--lh) * .45);
+  padding: 0 max(1.3em, min(2.4em, 4vw));
   font-family: var(--f-ui); font-size: .72em; line-height: 1.5;
   letter-spacing: .01em; color: var(--ink-text-3);
+  max-width: 42em;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 .fig figcaption b {
   font-weight: 500; color: var(--accent-print);
   letter-spacing: .05em; text-transform: uppercase; font-size: .9em;
 }
-/* пара снимков рядом */
+
+/* отдельная подложка под фото (полноширинная полоса) */
+section > .fig {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  padding: clamp(14px, 2.4vw, 40px) 0 clamp(10px, 1.6vw, 22px);
+  background: #e8e1cf;
+  border-top: 1px solid rgba(0,0,0,.1);
+  border-bottom: 1px solid rgba(0,0,0,.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.04);
+}
+
+/* пара снимков рядом — на общей подложке */
 .figrow {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: calc(var(--fs) * .889); align-items: start;
-  margin: calc(var(--lh) * .95) 0;
+  gap: clamp(10px, 1.6vw, 28px);
+  align-items: start;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  margin-top: calc(var(--lh) * 1.1);
+  margin-bottom: calc(var(--lh) * 1.1);
+  padding: clamp(14px, 2.4vw, 40px) clamp(10px, 2vw, 32px);
+  background: #e8e1cf;
+  border-top: 1px solid rgba(0,0,0,.1);
+  border-bottom: 1px solid rgba(0,0,0,.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.04);
 }
-.figrow .fig { margin: 0; width: auto; }
-@media (max-width: 640px) { .figrow { grid-template-columns: 1fr; } }
-
-/* ——— Снимок шире листа: выходит на стол по обе стороны ———
-   Лист: width = (100vw − шов) / 2, поэтому половина листа = (100vw − шов) / 4.
-   Ширина снимка = лист + 2·вылет, а поле 50% (половина колонки текста)
-   задаёт отступ так, чтобы вылет был симметричным. */
-section > .fig, .figrow {
-  width: calc((100vw - var(--seam)) / 2 + 2 * var(--over));
-  margin-left: calc(50% - (100vw - var(--seam)) / 4 - var(--over));
-  margin-right: 0;
+.figrow .fig {
+  margin: 0; width: auto;
+  padding: 0; background: transparent; border: 0; box-shadow: none;
 }
-/* подпись остаётся в разумной мере, а не тянется на всю ширину снимка */
-.fig figcaption { max-width: 34em; }
-
-/* Узкие экраны: лист во всю ширину — вылета на стол нет,
-   снимок подходит к краю экрана, оставляя узкое поле листа */
-@media (max-width: 768px) {
-  section > .fig, .figrow {
-    --over: calc(var(--fs) * -1.2);
-    width: calc(100vw + 2 * var(--over));
-    margin-left: calc(50% - 50vw - var(--over));
-    margin-right: 0;
-  }
+.figrow .fig figcaption {
+  padding: 0; text-align: left; margin-left: 0; margin-right: 0; max-width: none;
+}
+@media (max-width: 640px) {
+  .figrow { grid-template-columns: 1fr; gap: clamp(16px, 4vw, 28px); padding-left: 0; padding-right: 0; }
+  .figrow .fig figcaption { padding: 0 max(1.3em, min(2.4em, 4vw)); text-align: center; }
 }
 
 /* Крупные фигуры (в начале секций) */
