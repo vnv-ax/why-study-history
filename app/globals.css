@@ -414,9 +414,9 @@ html.js .ttl-u { animation: ttl-underline .85s cubic-bezier(.25, .6, .3, 1) .45s
 
 /* отдельная подложка под фото (полноширинная полоса) */
 section > .fig {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
+  width: calc((100vw - var(--seam)) / 2);
+  margin-left: calc(50% - (100vw - var(--seam)) / 4);
+  margin-right: 0;
   padding: clamp(14px, 2.4vw, 40px) 0 clamp(10px, 1.6vw, 22px);
   background: #e8e1cf;
   border-top: 1px solid rgba(0,0,0,.1);
@@ -429,9 +429,9 @@ section > .fig {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: clamp(10px, 1.6vw, 28px);
   align-items: start;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
+  width: calc((100vw - var(--seam)) / 2);
+  margin-left: calc(50% - (100vw - var(--seam)) / 4);
+  margin-right: 0;
   margin-top: calc(var(--lh) * 1.1);
   margin-bottom: calc(var(--lh) * 1.1);
   padding: clamp(14px, 2.4vw, 40px) clamp(10px, 2vw, 32px);
@@ -446,6 +446,13 @@ section > .fig {
 }
 .figrow .fig figcaption {
   padding: 0; text-align: left; margin-left: 0; margin-right: 0; max-width: none;
+}
+@media (max-width: 768px) {
+  section > .fig, .figrow {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+  }
 }
 @media (max-width: 640px) {
   .figrow { grid-template-columns: 1fr; gap: clamp(16px, 4vw, 28px); padding-left: 0; padding-right: 0; }
