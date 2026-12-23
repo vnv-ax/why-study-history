@@ -2,14 +2,48 @@ import SheetShell from '../components/SheetShell';
 import Reveal from '../components/Reveal';
 import Counter from '../components/Counter';
 import Fig from '../components/Fig';
+import Plate from '../components/Plate';
+import Intro from '../components/Intro';
 import Spiral from '../components/Spiral';
 
 export default function Page() {
   return (
+    <>
+    <Intro />
     <SheetShell>
-      {/* титул */}
-      <h1 id="top">Зачем учить <u className="ttl-u">историю</u>?</h1>
-      <p>
+      {/* титульный лист */}
+      <header className="title-page" id="top">
+        <span className="tp-orbit" aria-hidden="true"><i /><i /><i /><i /></span>
+        <p className="tp-kicker">
+          <span className="tp-kicker-line" aria-hidden="true" />
+          <span className="tp-kicker-text">Эссе о законах истории</span>
+          <span className="tp-kicker-line" aria-hidden="true" />
+        </p>
+
+        <h1 className="tp-title">
+          <span className="tp-title-line">Зачем учить</span>
+          <span className="tp-title-line tp-title-accent">
+            <u className="ttl-u">историю</u>?
+          </span>
+        </h1>
+
+        <div className="tp-rule" aria-hidden="true">
+          <span className="tp-rule-diamond" />
+        </div>
+
+        <p className="tp-lead">
+          Настоящее есть результат прошлого. <span className="tp-lead-always">Всегда.</span>
+        </p>
+
+        <p className="tp-meta">Читается за 15 минут</p>
+
+        <div className="tp-scroll" aria-hidden="true">
+          <span className="tp-scroll-line" />
+          <span className="tp-scroll-text">листайте</span>
+        </div>
+      </header>
+
+      <p className="tp-intro">
         Вы скажете: историю пишут победители. Вернее — <strong>политика, обращённая в прошлое</strong>.
         Но избежать одного невозможно: наш сегодняшний мир есть продолжение нашего вчерашнего мира.
         Что из этого следует — читайте ниже.
@@ -18,6 +52,7 @@ export default function Page() {
       {/* 1. Прошлое и настоящее */}
       <section id="proshloe">
         <h2>Прошлое и настоящее</h2>
+        <Plate kind="time" />
         <p>
           Вы, наверняка, скажете, что историю пишут победители, и что судить о ней
           с полной объективностью невозможно.
@@ -44,6 +79,7 @@ export default function Page() {
       {/* 2. Иллюзия отрыва */}
       <section id="korni">
         <h2>Иллюзия отрыва от корней</h2>
+        <Plate kind="roots" />
         <p>
           Пытаясь игнорировать или искажать прошлое, мы лишь создаём иллюзию, что мы можем
           оторваться от корней. Субъективные трактовки и политические манипуляции, сколько бы
@@ -61,6 +97,7 @@ export default function Page() {
       {/* 3. К важному: 1917 */}
       <section id="vazhno">
         <h2>К важному: всё новое — продолжение старого</h2>
+        <Plate kind="works" />
         <p>
           Наша история — яркий пример того, как всё новое является продолжением старого.
           Чем дальше мы отходим от тех или иных исторических событий, тем яснее становятся
@@ -78,8 +115,8 @@ export default function Page() {
           в политической культуре, так и в социальном устройстве и особенно экономике.
         </p>
         <Reveal className="figrow">
-          <Fig img="/why-study-history/photos/lev-lenin-1920.jpg" alt="Владимир Ленин, 1920" tag="Ленин" cap="1920 — политическая культура, ставшая фундаментом нового государства." delay={0.1} />
-          <Fig img="/why-study-history/photos/ussr-magnitka.jpg" alt="Строительство Магнитки" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.18} />
+          <Fig name="lev-lenin-1920" w={960} h={1304} alt="Владимир Ленин, 1920" tag="Ленин" cap="1920 — политическая культура, ставшая фундаментом нового государства." delay={0.1} />
+          <Fig name="ussr-magnitka" w={1400} h={1050} alt="Строительство Магнитки" tag="Магнитка" cap="Индустриализация, заложенная до революции, стала фундаментом." delay={0.18} />
         </Reveal>
         <p>
           Диктаторские традиции, коллективизм и централизованная власть, утвердившиеся ещё
@@ -89,7 +126,7 @@ export default function Page() {
           Коммунистический коллективизм не был чем-то абсолютно новым: он продолжал
           те тенденции, что развивались в крестьянских общинах и в рабочем движении.
         </p>
-        <Fig img="/why-study-history/photos/ussr-pioneers.jpg" alt="Пионеры СССР" tag="Школа СССР" cap="Тяга к знаниям, усеянная задолго до революции, оживилась в пионерском движении." delay={0.26} />
+        <Fig name="ussr-pioneers" w={1400} h={875} alt="Пионеры СССР" tag="Школа СССР" cap="Тяга к знаниям, усеянная задолго до революции, оживилась в пионерском движении." delay={0.26} />
         <Reveal className="bigfact">
           <div className="num"><Counter to={1917} /></div>
           <div className="txt">
@@ -104,6 +141,7 @@ export default function Page() {
       {/* 4. Развал */}
       <section id="razval">
         <h2>Развал, а не «распад»</h2>
+        <Plate kind="shards" />
         <p>
           Не менее показателен и развал Советского Союза{' '}
           <em className="note">(внимание: не «распад»!)</em>. Демократические реформы 1990-х
@@ -171,6 +209,7 @@ export default function Page() {
       {/* 6. Движение прогресса */}
       <section id="progress">
         <h2>Движение прогресса</h2>
+        <Plate kind="web" />
         <p>
           В чём же состоит «движение прогресса истории», что в ней совершенствуется?
           Естественно, совершенствуется, усложняется преже всего сам человек. Но человек-то
@@ -182,8 +221,8 @@ export default function Page() {
           а о связи между людьми в ходе труда, т. е. общественного производства.
         </p>
         <Reveal className="figrow">
-          <Fig img="/why-study-history/photos/ussr-metro.jpg" alt="Московское метро" tag="Метро" cap="Грандиозные формы преобразования рождаются из взаимодействия множества усилий." delay={0.1} />
-          <Fig img="/why-study-history/photos/ussr-dneproges.jpg" alt="ДнепроГЭС" tag="ДнепроГЭС" cap="1932 — масштаб, недостижимый для единоличного решения." delay={0.18} />
+          <Fig name="ussr-metro" w={1146} h={750} alt="Московское метро" tag="Метро" cap="Грандиозные формы преобразования рождаются из взаимодействия множества усилий." delay={0.1} />
+          <Fig name="ussr-dneproges" w={1400} h={1018} alt="ДнепроГЭС" tag="ДнепроГЭС" cap="1932 — масштаб, недостижимый для единоличного решения." delay={0.18} />
         </Reveal>
         <p>
           Люди становятся сложнее и интереснее, и связи между ними тоже, профессиональная
@@ -207,6 +246,7 @@ export default function Page() {
       {/* 7. Преемственность */}
       <section id="preem">
         <h2>Закон исторической преемственности</h2>
+        <Plate kind="dolls" />
         <p>
           Даже самые великие личности и выдающиеся индивидуалисты имеют значение лишь
           в контексте того, как их усилия соответствуют потребностям общества и служат
@@ -243,6 +283,7 @@ export default function Page() {
       {/* 8. СВО */}
       <section id="svo">
         <h2>Что такое СВО</h2>
+        <Plate kind="domino" />
         <p>
           СВО — это вынужденное вмешательство РФ в гражданскую войну на Украине на стороне
           восставшего народа Донбасса, которое быстро и по умыслу из-за океана переросло
@@ -259,7 +300,7 @@ export default function Page() {
           выжигали калёным железом на корню.
         </p>
         <Fig
-          img="/why-study-history/photos/stalin-1936.jpg"
+          name="stalin-1936" w={960} h={1316}
           alt="Иосиф Сталин, 1936"
           tag="Сталин"
           cap="1936 — на VIII съезде Советов СССР: границы державы держались железом, а не бумагой."
@@ -287,5 +328,6 @@ export default function Page() {
         <span>Настоящее есть результат прошлого</span>
       </div>
     </SheetShell>
+    </>
   );
 }

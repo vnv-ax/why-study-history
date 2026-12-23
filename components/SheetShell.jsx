@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import startMotion from './motion';
 
 /* Разделы одной страницы — они же пункты содержания на столе */
 export const SECTIONS = [
@@ -25,7 +26,12 @@ class SheetScroll {
   constructor(el, ease = 0.16) {
     this.el = el; this.ease = ease;
     this.target = 0; this.cur = 0; this.raf = 0; this.last = 0;
-    el.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
+    this.wheel = (e) => this.onWheel(e);
+    el.addEventListener('wheel', this.wheel, { passive: false });
+  }
+  destroy() {
+    this.el.removeEventListener('wheel', this.wheel);
+    cancelAnimationFrame(this.raf);
   }
   get max() { return Math.max(0, this.el.scrollHeight - this.el.clientHeight); }
   onWheel(e) { if (e.ctrlKey) return; e.preventDefault(); this.nudge(e); }
@@ -56,39 +62,67 @@ class SheetScroll {
 export default function SheetShell({ children }) {
   const sheetRef = useRef(null);
   const barRef = useRef(null);
+  const topRef = useRef(null);
+  const [mobile, setMobile] = useState(false);
+
+  /* на узком экране прокручивается сама страница — так плавнее всего */
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const apply = () => setMobile(mq.matches);
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
 
   useEffect(() => {
-    document.documentElement.classList.add('js');
-
+    const narrow = window.matchMedia('(max-width: 768px)').matches;
     const sheet = sheetRef.current;
+    const box = narrow ? document.scrollingElement : sheet;
+    const src = narrow ? window : sheet;
     const bar = barRef.current;
-    const scroller = new SheetScroll(sheet);
+    const top = topRef.current;
+    const stopMotion = startMotion(src);
 
     const links = new Map();
     document.querySelectorAll('.desknav a[data-section]').forEach((a) => {
       links.set(a.getAttribute('data-section'), a);
     });
+    /* положение элемента внутри прокручиваемой области */
+    const offset = (el) =>
+      el.getBoundingClientRect().top + box.scrollTop - (narrow ? 0 : sheet.getBoundingClientRect().top);
+
     let pending = false;
     const update = () => {
       pending = false;
-      const max = Math.max(0, sheet.scrollHeight - sheet.clientHeight);
-      const p = max > 0 ? Math.min(1, Math.max(0, sheet.scrollTop / max)) : 0;
+      const max = Math.max(0, box.scrollHeight - box.clientHeight);
+      const p = max > 0 ? clamp(box.scrollTop / max, 0, 1) : 0;
+      top.style.transform = `scaleX(${p})`;
       bar.style.strokeDasharray = `${Math.max(0.001, MH * p)} ${MH}`;
       bar.style.strokeOpacity = p > 0.005 ? '1' : '0';
+      if (narrow) return;
       let cur = '';
       for (const s of SECTIONS) {
         const el = document.getElementById(s.id);
-        if (!el) continue;
-        if (el.offsetTop <= sheet.scrollTop + sheet.clientHeight * 0.42) cur = s.id;
+        if (el && offset(el) <= box.scrollTop + box.clientHeight * 0.42) cur = s.id;
       }
       links.forEach((a, id) => a.classList.toggle('active', id === cur));
     };
     const onScroll = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
-    sheet.addEventListener('scroll', onScroll, { passive: true });
+    src.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
     const t1 = setTimeout(update, 600);
-    const t2 = setTimeout(update, 1800);
+
+    const KEY = 'why-history.sheet.scroll';
+    try {
+      const saved = sessionStorage.getItem(KEY);
+      if (saved) { box.scrollTop = +saved; update(); }
+    } catch {}
+    const save = () => { try { sessionStorage.setItem(KEY, String(box.scrollTop)); } catch {} };
+    window.addEventListener('pagehide', save);
+
+    /* колесо и клавиши с инерцией — только на большом экране */
+    const scroller = narrow ? null : new SheetScroll(sheet);
 
     const onDocWheel = (e) => {
       if (e.ctrlKey) return;
@@ -97,11 +131,11 @@ export default function SheetShell({ children }) {
       e.preventDefault();
       scroller.nudge(e);
     };
-    document.addEventListener('wheel', onDocWheel, { passive: false });
 
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
+      if (t instanceof Element && (t.closest('button, a') && e.key === ' ')) return;
       if (t instanceof Element && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       const step = sheet.clientHeight * 0.85;
       switch (e.key) {
@@ -115,41 +149,46 @@ export default function SheetShell({ children }) {
       }
       e.preventDefault();
     };
-    window.addEventListener('keydown', onKey);
 
+    const go = (y) =>
+      scroller ? scroller.to(y) : window.scrollTo({ top: y, behavior: 'smooth' });
     const onClick = (e) => {
       const a = e.target instanceof Element && e.target.closest('a[href^="#"]');
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
-      if (id === 'top') { scroller.to(0); e.preventDefault(); return; }
-      const el = document.getElementById(id);
-      if (el) { scroller.to(el.offsetTop); e.preventDefault(); }
+      const el = id !== 'top' && document.getElementById(id);
+      if (id === 'top') go(0);
+      else if (el) go(offset(el));
+      else return;
+      e.preventDefault();
     };
     document.addEventListener('click', onClick);
 
     const ring = document.getElementById('ring');
-    ring.addEventListener('dblclick', () => scroller.to(0));
-
-    try {
-      const saved = sessionStorage.getItem('why-history.sheet.scroll');
-      if (saved) { sheet.scrollTop = +saved; update(); }
-      sheet.addEventListener('scroll', () => {
-        try { sessionStorage.setItem('why-history.sheet.scroll', String(sheet.scrollTop)); } catch {}
-      }, { passive: true });
-    } catch {}
+    const toTop = () => go(0);
+    ring.addEventListener('dblclick', toTop);
+    if (scroller) {
+      document.addEventListener('wheel', onDocWheel, { passive: false });
+      window.addEventListener('keydown', onKey);
+    }
 
     return () => {
-      sheet.removeEventListener('scroll', onScroll);
+      stopMotion();
+      scroller?.destroy();
+      src.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('pagehide', save);
       document.removeEventListener('wheel', onDocWheel);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('click', onClick);
-      clearTimeout(t1); clearTimeout(t2);
+      ring.removeEventListener('dblclick', toTop);
+      clearTimeout(t1);
     };
-  }, []);
+  }, [mobile]);
 
   return (
     <main id="desk">
+      <div className="topbar" ref={topRef} aria-hidden="true" />
       <nav className="desknav" aria-label="Содержание страницы">
         <p className="desknav-brand">Зачем учить историю?</p>
         <ul>

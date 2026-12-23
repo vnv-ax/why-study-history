@@ -111,7 +111,7 @@ export default function Spiral() {
                   {ev.year}
                 </text>
                 <text
-                  x={lx} y={ly + dy + 16} textAnchor={anchor}
+                  x={lx} y={ly + dy + 18} textAnchor={anchor}
                   className="spiral-sub"
                   style={{ '--dd': `${0.75 + i * 0.55}s` }}
                 >
